@@ -208,7 +208,7 @@
 	const exportSales = () =>
 		attempt(async () => {
 			const { from, to } = result;
-			const name = `shad-cafe-sales-${from === to ? from : `${from}-to-${to}`}.csv`;
+			const name = `ward-cafe-sales-${from === to ? from : `${from}-to-${to}`}.csv`;
 			if (await saveTextFile(name, salesToCsv(sales))) notice = `Exported ${sales.length} sales.`;
 		});
 

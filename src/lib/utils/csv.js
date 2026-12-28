@@ -21,7 +21,7 @@ export function readTable(input, neededColumns, kind) {
 	const names = header?.cells.map((name) => name.trim().toLowerCase()) ?? [];
 	const missing = neededColumns.filter((name) => !names.includes(name));
 	if (missing.length) {
-		throw new Error(`This is not a Shad Cafe ${kind} file. Missing: ${missing.join(', ')}.`);
+		throw new Error(`This is not a Ward Cafe ${kind} file. Missing: ${missing.join(', ')}.`);
 	}
 	return rows.map(({ line, cells }) => ({
 		get: (name) => (cells[names.indexOf(name)] ?? '').trim(),

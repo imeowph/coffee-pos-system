@@ -42,7 +42,7 @@ npm --prefix desktop install
 npm run windows
 ```
 
-This makes `desktop/dist/Shad-Cafe-Setup-<version>.exe`. It is not signed, so Windows shows a warning the first time.
+This makes `desktop/dist/Ward-Cafe-Setup-<version>.exe`. It is not signed, so Windows shows a warning the first time.
 
 **Android APK**
 
@@ -60,7 +60,7 @@ This makes `android/app/build/outputs/apk/debug/app-debug.apk`. It is a debug bu
 
 ## Make it yours
 
-The app is set up for a cafe named Shad Cafe. To use your own name and look:
+The app is set up for a cafe named Ward Cafe. To use your own name and look:
 
 | What                                | Where                                                                      |
 | ----------------------------------- | -------------------------------------------------------------------------- |
@@ -84,7 +84,7 @@ Each device has its own database. Files carry data between them:
 
 Importing the same sales twice is safe. A void or refund made after the first import is picked up by the next one, as long as the exported dates include the day of that sale. Users are not copied, so add them on each device.
 
-There is a [one-page picture of these steps](docs/shad-cafe-flow.png) to share with staff.
+There is a [one-page picture of these steps](docs/ward-cafe-flow.png) to share with staff.
 
 ## Data and backups
 

@@ -37,7 +37,7 @@
 <main class="bg-brand sm:short:flex-row flex min-h-dvh flex-col md:flex-row">
 	<div class="flex flex-col items-center justify-center px-6 pt-8 pb-4 text-white md:flex-1">
 		<div class="short:w-40 w-44 md:w-80"><CupArt /></div>
-		<p class="font-display text-3xl font-extrabold tracking-tight md:mt-4 md:text-5xl">Shad Cafe</p>
+		<p class="font-display text-3xl font-extrabold tracking-tight md:mt-4 md:text-5xl">Ward Cafe</p>
 	</div>
 	<div
 		class="bg-canvas flex flex-1 flex-col rounded-t-3xl p-6 pt-8 md:justify-center md:rounded-none md:p-12"

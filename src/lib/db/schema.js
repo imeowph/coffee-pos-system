@@ -80,6 +80,8 @@ export async function prepareSchema(query, execute) {
 		if (!names.includes(name)) await execute(`ALTER TABLE sales ADD COLUMN ${name} ${definition}`);
 	}
 	for (const sql of SYNC_CATEGORIES) await execute(sql);
-	// The default shop name before version 1.8.1, which was saved along with any other setting.
-	await execute(`DELETE FROM settings WHERE key = 'shopName' AND value = '"POS-Cafe"'`);
+	// Default shop names from older versions, which were saved along with any other setting.
+	await execute(
+		`DELETE FROM settings WHERE key = 'shopName' AND value IN ('"POS-Cafe"', '"Shad Cafe"')`
+	);
 }

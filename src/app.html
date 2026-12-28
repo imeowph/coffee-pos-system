@@ -2,7 +2,7 @@
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
-		<title>Shad Cafe</title>
+		<title>Ward Cafe</title>
 		<link rel="icon" href="%sveltekit.assets%/icon.svg" />
 		<meta
 			name="viewport"
@@ -20,7 +20,7 @@
 				background: #1f120b;
 			}
 			#opening .word {
-				width: min(72vw, 23rem);
+				width: min(82vw, 28rem);
 				overflow: visible;
 			}
 			#opening .pour {
@@ -35,7 +35,7 @@
 				animation: wave 0.9s linear infinite;
 			}
 			#opening .stamp {
-				transform-origin: 176px 110px;
+				transform-origin: 217px 110px;
 				animation: stamp 0.42s 1.35s linear;
 			}
 			#opening.leaving {
@@ -92,20 +92,20 @@
 	</head>
 	<body>
 		<div id="opening" aria-hidden="true">
-			<svg class="word" viewBox="0 20 352 160" fill="none">
+			<svg class="word" viewBox="0 20 434 160" fill="none">
 				<defs>
 					<path
-						id="adih"
+						id="ward"
 						fill-rule="evenodd"
-						d="M0 160 34 60H72L106 160H76L70 140H36L30 160ZM43.5 116H62.5L53 86ZM120 60H172L204 92V128L172 160H120ZM150 88V132H160L174 118V102L160 88ZM220 60H250V160H220ZM266 60H296V96H322V60H352V160H322V124H296V160H266Z"
+						d="M0 60H30L44 116 58 60H86L100 116 114 60H144L118 160H87L72 104 57 160H26ZM130 160 164 60H202L236 160H206L200 140H166L160 160ZM173.5 116H192.5L183 86ZM250 60H308L334 84V108L316 124 336 160H303L287 130H280V160H250ZM280 86V106H298L304 101V91L298 86ZM350 60H402L434 92V128L402 160H350ZM380 88V132H390L404 118V102L390 88Z"
 					/>
-					<mask id="fill" maskUnits="userSpaceOnUse" x="0" y="20" width="352" height="160">
-						<use href="#adih" fill="#fff" />
+					<mask id="fill" maskUnits="userSpaceOnUse" x="0" y="20" width="434" height="160">
+						<use href="#ward" fill="#fff" />
 					</mask>
 				</defs>
-				<path class="pour" d="M235 -900V62" pathLength="1" stroke="#e3a857" stroke-width="12" />
+				<path class="pour" d="M265 -900V62" pathLength="1" stroke="#e3a857" stroke-width="12" />
 				<g class="stamp">
-					<use href="#adih" fill="#3d2617" />
+					<use href="#ward" fill="#3d2617" />
 					<g mask="url(#fill)">
 						<g class="rise">
 							<path

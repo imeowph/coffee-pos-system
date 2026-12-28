@@ -3,7 +3,7 @@ import path from 'node:path';
 import { BrowserWindow, Menu, app, dialog, ipcMain, protocol } from 'electron';
 import { createStorage } from './storage.js';
 
-const ORIGIN = 'app://shad-cafe';
+const ORIGIN = 'app://ward-cafe';
 // Packaged, the built web app is inside. When started from the project it is one folder up.
 const WEB = path.join(app.getAppPath(), app.isPackaged ? 'web' : '../build');
 const TYPES = {
@@ -23,13 +23,16 @@ protocol.registerSchemesAsPrivileged([
 	{ scheme: 'app', privileges: { standard: true, secure: true, supportFetchAPI: true } }
 ]);
 
+// Keep this folder name. Changing it would hide the sales already saved there.
+app.setPath('userData', path.join(app.getPath('appData'), 'Shad Cafe'));
+
 let window;
 
 /** Serves the web app. Page addresses such as /pos all get index.html. */
 async function serve(request) {
 	const { host, pathname } = new URL(request.url);
 	const wanted = path.join(WEB, decodeURIComponent(pathname));
-	if (host !== 'shad-cafe' || !(wanted + path.sep).startsWith(WEB + path.sep)) {
+	if (host !== 'ward-cafe' || !(wanted + path.sep).startsWith(WEB + path.sep)) {
 		return new Response(null, { status: 403 });
 	}
 	const file = path.extname(wanted) ? wanted : path.join(WEB, 'index.html');

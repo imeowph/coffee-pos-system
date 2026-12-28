@@ -53,7 +53,7 @@
 			if (!menu.products.length && !menu.categories.length) {
 				throw new Error('There is nothing to export yet. Add a product first.');
 			}
-			const name = `shad-cafe-products-${toDateInput(new Date())}.csv`;
+			const name = `ward-cafe-products-${toDateInput(new Date())}.csv`;
 			if (await saveTextFile(name, menuToCsv(menu))) notice = `Exported ${describe(menu)}.`;
 		});
 

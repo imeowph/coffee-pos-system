@@ -216,8 +216,8 @@ describe('sales', () => {
 	it('rejects damaged files and names the line', async () => {
 		await sell();
 		const csv = sales.salesToCsv(await sales.listSales(EVER));
-		expect(() => sales.csvToSales('a,b\n1,2')).toThrow('not a Shad Cafe');
-		expect(() => sales.csvToSales('')).toThrow('not a Shad Cafe');
+		expect(() => sales.csvToSales('a,b\n1,2')).toThrow('not a Ward Cafe');
+		expect(() => sales.csvToSales('')).toThrow('not a Ward Cafe');
 		expect(() => sales.csvToSales(csv.replace('120.50,2', '120.50,x'))).toThrow('Line 2: qty');
 		expect(() => sales.csvToSales(csv.replace('120.50,2', '120.50,3'))).toThrow('add up');
 	});
@@ -376,11 +376,12 @@ describe('shop name', () => {
 		return getSettings();
 	};
 
-	it('replaces only the old default', async () => {
+	it('replaces only the old defaults', async () => {
 		expect(await reopenWith('POS-Cafe')).toMatchObject({
-			shopName: 'Shad Cafe',
+			shopName: 'Ward Cafe',
 			receiptFooter: 'Salamat!'
 		});
+		expect((await reopenWith('Shad Cafe')).shopName).toBe('Ward Cafe');
 		expect((await reopenWith('Kape ni Ward')).shopName).toBe('Kape ni Ward');
 	});
 });

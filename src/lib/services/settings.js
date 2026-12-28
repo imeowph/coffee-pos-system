@@ -4,7 +4,7 @@ const DEFAULTS = {
 	deviceName: 'Main device',
 	// The main device collects sales from the others and owns the product list.
 	isMain: true,
-	shopName: 'Shad Cafe',
+	shopName: 'Ward Cafe',
 	shopAddress: '',
 	receiptFooter: 'Thank you!'
 };
