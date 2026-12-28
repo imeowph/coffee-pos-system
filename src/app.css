@@ -1,0 +1,132 @@
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/plus-jakarta-sans';
+@import 'tailwindcss';
+@plugin '@tailwindcss/forms';
+
+/* Phones held sideways */
+@custom-variant short (@media (max-height: 500px));
+
+/* Small phones, where every row counts */
+@custom-variant compact (@media (max-height: 700px));
+
+@theme {
+	--font-sans: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+	--font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+
+	--color-brand: #6f4328;
+	--color-brand-dark: #3d2415;
+	--color-brand-soft: #f1e0cf;
+	--color-canvas: #faf5ee;
+	--color-line: #e5d8c8;
+	--color-switch-off: #8f7d6e;
+	--color-ink: #2b1a10;
+	--color-muted: #6d594a;
+	--color-danger: #b3261e;
+	--color-mango: #ffc145;
+
+	/* Category colors, named after cafe flavors */
+	--color-mango-milk: #ffe9b8;
+	--color-ube: #e5dbf7;
+	--color-matcha: #dbebc2;
+	--color-guava: #ffd9d6;
+	--color-ternatea: #d3e4fa;
+	--color-latte: #e6cdb3;
+
+	--radius-md: 0.625rem;
+	--radius-lg: 0.875rem;
+	--radius-xl: 1.25rem;
+}
+
+@layer base {
+	html {
+		-webkit-text-size-adjust: 100%;
+	}
+	body {
+		@apply bg-canvas text-ink antialiased;
+		-webkit-tap-highlight-color: transparent;
+	}
+	h1,
+	h2 {
+		@apply font-display;
+	}
+	button:not(:disabled) {
+		cursor: pointer;
+	}
+	:focus-visible {
+		outline: 2px solid var(--color-brand);
+		outline-offset: 2px;
+	}
+}
+
+@utility btn {
+	@apply border-line inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border bg-white px-4 font-semibold transition-transform disabled:opacity-50;
+	&:active:not(:disabled) {
+		@apply bg-canvas scale-[0.98];
+	}
+}
+
+@utility btn-primary {
+	@apply bg-brand inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 font-semibold text-white transition-transform disabled:opacity-50;
+	&:active:not(:disabled) {
+		@apply bg-brand-dark scale-[0.98];
+	}
+}
+
+@utility btn-danger {
+	@apply bg-danger inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 font-semibold text-white disabled:opacity-50;
+}
+
+@utility btn-icon {
+	@apply text-muted active:bg-canvas inline-flex size-11 shrink-0 items-center justify-center rounded-lg;
+}
+
+@utility field {
+	@apply border-line focus:border-brand focus:ring-brand min-h-11 w-full scroll-mt-3 rounded-lg bg-white text-base;
+}
+
+@utility panel {
+	@apply border-line rounded-xl border bg-white;
+}
+
+/* Prices and totals */
+@utility amount {
+	@apply font-display font-bold tabular-nums;
+}
+
+/* Paper torn along the top and bottom, like a receipt */
+@utility torn-paper {
+	--teeth:
+		conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 12px 51% repeat-x,
+		conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 12px 51%
+			repeat-x;
+	-webkit-mask: var(--teeth);
+	mask: var(--teeth);
+}
+
+/* The same torn edge on the top only */
+@utility torn-top {
+	--teeth-top: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 12px
+		100% repeat-x;
+	-webkit-mask: var(--teeth-top);
+	mask: var(--teeth-top);
+}
+
+@keyframes sheet-in {
+	from {
+		opacity: 0;
+		transform: translateY(2rem);
+	}
+}
+
+dialog[open] {
+	animation: sheet-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	::before,
+	::after {
+		animation: none !important;
+		transition: none !important;
+	}
+}

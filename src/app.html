@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>Shad Cafe</title>
+		<link rel="icon" href="%sveltekit.assets%/icon.svg" />
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
+		/>
+		<meta name="theme-color" content="#6f4328" />
+		<style>
+			/* The opening is plain HTML so it can play while the app is still loading. */
+			#opening {
+				position: fixed;
+				inset: 0;
+				z-index: 100;
+				display: grid;
+				place-items: center;
+				background: #1f120b;
+			}
+			#opening .word {
+				width: min(72vw, 23rem);
+				overflow: visible;
+			}
+			#opening .pour {
+				stroke-dasharray: 1 3;
+				stroke-dashoffset: -1.1;
+				animation: pour 1.25s linear;
+			}
+			#opening .rise {
+				animation: rise 1s 0.3s cubic-bezier(0.3, 0.1, 0.4, 1) backwards;
+			}
+			#opening .wave {
+				animation: wave 0.9s linear infinite;
+			}
+			#opening .stamp {
+				transform-origin: 176px 110px;
+				animation: stamp 0.42s 1.35s linear;
+			}
+			#opening.leaving {
+				transform: translateY(-100%);
+				transition: transform 0.5s cubic-bezier(0.7, 0, 0.2, 1);
+			}
+			@keyframes pour {
+				0% {
+					stroke-dashoffset: 1;
+				}
+				25%,
+				75% {
+					stroke-dashoffset: 0;
+				}
+				100% {
+					stroke-dashoffset: -1.1;
+				}
+			}
+			@keyframes rise {
+				from {
+					transform: translateY(150px);
+				}
+			}
+			@keyframes wave {
+				to {
+					transform: translateX(-120px);
+				}
+			}
+			/* Lifts, then lands hard with a short shake */
+			@keyframes stamp {
+				45% {
+					transform: scale(1.16);
+					animation-timing-function: cubic-bezier(0.7, 0, 1, 0.6);
+				}
+				68% {
+					transform: scale(0.97) translateY(3px);
+				}
+				80% {
+					transform: translateY(-3px);
+				}
+				90% {
+					transform: translateY(2px);
+				}
+			}
+			@media (prefers-reduced-motion: reduce) {
+				#opening,
+				#opening * {
+					animation: none !important;
+					transition: none !important;
+				}
+			}
+		</style>
+		%sveltekit.head%
+	</head>
+	<body>
+		<div id="opening" aria-hidden="true">
+			<svg class="word" viewBox="0 20 352 160" fill="none">
+				<defs>
+					<path
+						id="adih"
+						fill-rule="evenodd"
+						d="M0 160 34 60H72L106 160H76L70 140H36L30 160ZM43.5 116H62.5L53 86ZM120 60H172L204 92V128L172 160H120ZM150 88V132H160L174 118V102L160 88ZM220 60H250V160H220ZM266 60H296V96H322V60H352V160H322V124H296V160H266Z"
+					/>
+					<mask id="fill" maskUnits="userSpaceOnUse" x="0" y="20" width="352" height="160">
+						<use href="#adih" fill="#fff" />
+					</mask>
+				</defs>
+				<path class="pour" d="M235 -900V62" pathLength="1" stroke="#e3a857" stroke-width="12" />
+				<g class="stamp">
+					<use href="#adih" fill="#3d2617" />
+					<g mask="url(#fill)">
+						<g class="rise">
+							<path
+								class="wave"
+								fill="#e3a857"
+								d="M-10 38q30-14 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0V200H-10Z"
+							/>
+						</g>
+					</g>
+				</g>
+			</svg>
+		</div>
+		<script>
+			// Once per launch: a reload goes straight to the app.
+			if (sessionStorage.getItem('pos-cafe-opened')) document.getElementById('opening').remove();
+			else sessionStorage.setItem('pos-cafe-opened', '1');
+		</script>
+		<div style="display: contents">%sveltekit.body%</div>
+	</body>
+</html>

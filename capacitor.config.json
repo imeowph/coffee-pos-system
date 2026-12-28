@@ -1,0 +1,11 @@
+{
+	"appId": "com.poscafe.app",
+	"appName": "Shad Cafe",
+	"webDir": "build",
+	"backgroundColor": "#1f120b",
+	"plugins": {
+		"CapacitorSQLite": {
+			"androidIsEncryption": false
+		}
+	}
+}

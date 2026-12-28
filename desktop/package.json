@@ -1,0 +1,18 @@
+{
+	"name": "shad-cafe",
+	"productName": "Shad Cafe",
+	"description": "Point of sale for a cafe",
+	"author": "Ward",
+	"private": true,
+	"version": "0.0.0",
+	"type": "module",
+	"main": "main.js",
+	"scripts": {
+		"start": "electron .",
+		"dist": "electron-builder --win --config builder.config.js --publish never"
+	},
+	"devDependencies": {
+		"electron": "^45.8.2",
+		"electron-builder": "^26.18.0"
+	}
+}
